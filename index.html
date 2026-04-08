@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nomad Asesores — Prototipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --navy:#1a2744;--navy2:#243259;--navy3:#0e1729;
+  --silver:#8a9ab5;--silver-light:#c8d3e0;
+  --white:#ffffff;--cream:#f7f8fa;--cream2:#eef0f5;
+  --text:#1a2744;--muted:#5a6a82;--border:rgba(26,39,68,0.1);
+}
+html,body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);}
+
+nav{background:var(--navy);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:68px;position:sticky;top:0;z-index:200;}
+.logo-main{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:#fff;letter-spacing:0.06em;}
+.logo-sub{font-size:9px;color:var(--silver-light);letter-spacing:0.22em;text-transform:uppercase;margin-top:2px;display:block;}
+.nav-links{display:flex;gap:1.75rem;list-style:none;align-items:center;}
+.nav-links a{color:rgba(255,255,255,0.65);text-decoration:none;font-size:13px;transition:color .2s;cursor:pointer;}
+.nav-links a:hover{color:#fff;}
+.students-link{color:var(--silver-light)!important;border:0.5px solid rgba(200,211,224,0.3);padding:4px 12px!important;}
+.nav-cta{background:transparent;border:1px solid rgba(255,255,255,0.35);color:#fff;padding:8px 20px;font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;transition:all .2s;}
+.nav-cta:hover{background:rgba(255,255,255,0.1);}
+
+.view{display:none;}.view.active{display:block;}
+
+.hero{background:var(--navy);min-height:500px;display:grid;grid-template-columns:55% 45%;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;right:0;top:0;width:45%;height:100%;background:var(--navy2);}
+.hero-bg::before{content:'';position:absolute;left:-60px;top:0;width:120px;height:100%;background:var(--navy);transform:skewX(-6deg);}
+.hero-content{padding:4.5rem 2.5rem 4rem;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2;}
+.eyebrow{font-size:10px;font-weight:500;letter-spacing:0.2em;color:var(--silver-light);text-transform:uppercase;margin-bottom:1.25rem;display:flex;align-items:center;gap:8px;}
+.eyebrow::before{content:'';display:block;width:24px;height:1px;background:var(--silver);}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:50px;font-weight:300;line-height:1.1;color:#fff;margin-bottom:1.25rem;}
+.hero-title em{font-style:italic;color:var(--silver-light);}
+.hero-desc{font-size:15px;color:rgba(255,255,255,0.55);line-height:1.75;max-width:400px;margin-bottom:2rem;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-primary{background:transparent;border:1px solid rgba(255,255,255,0.5);color:#fff;padding:11px 26px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;}
+.btn-primary:hover{background:rgba(255,255,255,0.1);}
+.btn-outline{background:transparent;border:0.5px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.6);padding:11px 22px;font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;transition:all .2s;}
+.btn-outline:hover{border-color:rgba(255,255,255,0.45);color:#fff;}
+.hero-visual{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;padding:2rem;}
+.hero-monogram{font-family:'Cormorant Garamond',serif;font-size:140px;font-weight:300;color:rgba(255,255,255,0.06);line-height:1;letter-spacing:-6px;user-select:none;}
+
+.stats{background:#fff;border-bottom:0.5px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);}
+.stat{padding:1.4rem 1.5rem;border-right:0.5px solid var(--border);text-align:center;}
+.stat:last-child{border-right:none;}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;color:var(--navy);display:block;}
+.stat-l{font-size:11px;color:var(--muted);letter-spacing:0.04em;margin-top:2px;display:block;}
+
+.sec{padding:3.5rem 2.5rem;}
+.sec-tag{font-size:10px;font-weight:500;letter-spacing:0.18em;color:var(--silver);text-transform:uppercase;margin-bottom:0.6rem;display:flex;align-items:center;gap:8px;}
+.sec-tag::before{content:'';display:block;width:20px;height:1px;background:var(--silver);}
+.sec-h{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--navy);line-height:1.2;margin-bottom:0.6rem;}
+.sec-sub{font-size:14px;color:var(--muted);line-height:1.7;max-width:500px;margin-bottom:2rem;}
+
+.s-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);}
+.s-card{background:#fff;padding:1.75rem 1.5rem;cursor:pointer;transition:background .25s;}
+.s-card:hover{background:var(--navy);}
+.s-card:hover .sc-ico{background:rgba(255,255,255,0.08);color:var(--silver-light);}
+.s-card:hover .sc-t{color:#fff;}
+.s-card:hover .sc-d{color:rgba(255,255,255,0.45);}
+.s-card:hover .sc-arr{color:var(--silver-light);}
+.sc-ico{width:40px;height:40px;background:var(--cream2);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:1rem;transition:all .25s;}
+.sc-t{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;color:var(--navy);margin-bottom:0.5rem;transition:color .25s;line-height:1.3;}
+.sc-d{font-size:12px;color:var(--muted);line-height:1.6;transition:color .25s;margin-bottom:0.75rem;}
+.sc-arr{font-size:14px;color:var(--silver);transition:color .25s;}
+
+.students-badge{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;font-size:11px;letter-spacing:0.1em;padding:5px 14px;text-transform:uppercase;}
+.pill{background:#fff;border:0.5px solid var(--border);padding:6px 14px;font-size:12px;color:var(--navy);letter-spacing:0.02em;}
+
+.filo-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,0.07);}
+.filo-c{background:var(--navy2);padding:2rem 1.75rem;}
+.filo-tag{font-size:9px;letter-spacing:0.18em;color:var(--silver);text-transform:uppercase;margin-bottom:0.6rem;}
+.filo-h{font-family:'Cormorant Garamond',serif;font-size:21px;color:#fff;margin-bottom:0.6rem;font-weight:400;}
+.filo-p{font-size:13px;color:rgba(255,255,255,0.45);line-height:1.7;}
+
+.cta-band{background:var(--cream2);border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border);padding:2.5rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;}
+.cta-band h3{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;color:var(--navy);}
+.cta-band p{font-size:13px;color:var(--muted);margin-top:4px;}
+.btn-dark{background:var(--navy);color:#fff;border:none;padding:12px 28px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;}
+
+.students-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);}
+.stu-card{background:#fff;padding:1.5rem 1.25rem;}
+.stu-ico{font-size:20px;margin-bottom:0.75rem;display:block;}
+.stu-t{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;color:var(--navy);margin-bottom:0.4rem;line-height:1.3;}
+.stu-d{font-size:12px;color:var(--muted);line-height:1.6;}
+
+.contact-grid{display:grid;grid-template-columns:3fr 2fr;gap:2.5rem;align-items:start;}
+.form-g{margin-bottom:0.9rem;}
+.form-g label{display:block;font-size:11px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:5px;}
+.form-g input,.form-g textarea,.form-g select{width:100%;padding:9px 13px;border:0.5px solid rgba(26,39,68,0.18);background:#fff;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);outline:none;transition:border-color .2s;}
+.form-g input:focus,.form-g textarea:focus,.form-g select:focus{border-color:var(--navy);}
+.form-g textarea{height:90px;resize:none;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;}
+.ci-item{display:flex;gap:0.9rem;margin-bottom:1.25rem;align-items:flex-start;}
+.ci-ico{width:34px;height:34px;background:var(--cream2);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+.ci-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.07em;}
+.ci-val{font-size:13px;color:var(--navy);font-weight:500;margin-top:2px;}
+
+.acc-item{border-bottom:0.5px solid var(--border);}
+.acc-hdr{padding:1.25rem 0;display:flex;align-items:center;justify-content:space-between;cursor:pointer;}
+.acc-name{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:var(--navy);}
+.acc-chev{color:var(--silver);font-size:14px;transition:transform .2s;}
+.acc-chev.open{transform:rotate(180deg);}
+.acc-body{display:none;padding-bottom:1.25rem;}
+.acc-body.open{display:block;}
+.acc-body p{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:0.75rem;}
+.acc-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:0.5rem;}
+.acc-tag{font-size:11px;background:var(--cream2);color:var(--navy);padding:3px 10px;border:0.5px solid var(--border);}
+
+footer{background:var(--navy3);padding:2rem 2.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.footer-brand{font-family:'Cormorant Garamond',serif;font-size:16px;color:rgba(255,255,255,0.6);font-weight:600;letter-spacing:0.06em;}
+.footer-copy{font-size:11px;color:rgba(255,255,255,0.3);}
+.footer-links{display:flex;gap:1.5rem;}
+.footer-links a{color:rgba(255,255,255,0.3);text-decoration:none;font-size:11px;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <div style="width:36px;height:36px;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:#fff;">N</div>
+    <div>
+      <div class="logo-main">NOMAD</div>
+      <span class="logo-sub">Asesores</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a onclick="show('inicio')">Inicio</a></li>
+    <li><a onclick="show('servicios')">Servicios</a></li>
+    <li><a onclick="show('students')" class="students-link">✦ Nomad Students</a></li>
+    <li><a onclick="show('nosotros')">Nosotros</a></li>
+    <li><a onclick="show('contacto')">Contacto</a></li>
+  </ul>
+  <button class="nav-cta" onclick="show('contacto')">Consulta gratuita</button>
+</nav>
+
+<!-- ===== INICIO ===== -->
+<div id="inicio" class="view active">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="eyebrow">Extranjería · Laboral · Estudiantes</p>
+      <h1 class="hero-title">Tu nueva vida<br>en <em>España</em>,<br>sin complicaciones.</h1>
+      <p class="hero-desc">Gestionamos tus trámites de residencia, permisos de trabajo y nacionalidad con experiencia, cercanía y resultados.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="show('contacto')">Hablar con un asesor</button>
+        <button class="btn-outline" onclick="show('servicios')">Ver servicios →</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-monogram">NA</div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><span class="stat-n">+500</span><span class="stat-l">Clientes asesorados</span></div>
+    <div class="stat"><span class="stat-n">98%</span><span class="stat-l">Tasa de éxito</span></div>
+    <div class="stat"><span class="stat-n">6</span><span class="stat-l">Áreas de especialidad</span></div>
+    <div class="stat"><span class="stat-n">24h</span><span class="stat-l">Tiempo de respuesta</span></div>
+  </div>
+
+  <section class="sec" style="background:#fff;">
+    <p class="sec-tag">Nuestras áreas</p>
+    <h2 class="sec-h">Servicios principales</h2>
+    <p class="sec-sub">Cubrimos todos los trámites para que puedas centrarte en lo que importa: tu nueva vida.</p>
+    <div class="s-grid">
+      <div class="s-card"><div class="sc-ico">📋</div><h3 class="sc-t">Trámites de residencia</h3><p class="sc-d">Arraigo, residencia no lucrativa, permisos de trabajo y renovaciones de NIE/TIE.</p><span class="sc-arr">→</span></div>
+      <div class="s-card"><div class="sc-ico">🏛️</div><h3 class="sc-t">Nacionalidad española</h3><p class="sc-d">Solicitud, revisión de expedientes, recursos y preparación CCSE/DELE.</p><span class="sc-arr">→</span></div>
+      <div class="s-card"><div class="sc-ico">💼</div><h3 class="sc-t">Asesoría laboral</h3><p class="sc-d">Contratos, Seguridad Social, autónomos extranjeros y modificación de permisos.</p><span class="sc-arr">→</span></div>
+      <div class="s-card"><div class="sc-ico">🏠</div><h3 class="sc-t">Integración en España</h3><p class="sc-d">Empadronamiento, apertura bancaria, vivienda y seguro médico.</p><span class="sc-arr">→</span></div>
+      <div class="s-card"><div class="sc-ico">📊</div><h3 class="sc-t">Asesoría fiscal</h3><p class="sc-d">Declaración de la renta, obligaciones fiscales y certificados de residencia fiscal.</p><span class="sc-arr">→</span></div>
+      <div class="s-card"><div class="sc-ico">⚖️</div><h3 class="sc-t">Recursos y casos complejos</h3><p class="sc-d">Recursos administrativos, denegaciones, expulsiones y asistencia jurídica.</p><span class="sc-arr">→</span></div>
+    </div>
+  </section>
+
+  <section style="background:var(--cream2);border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border);padding:3rem 2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;">
+    <div>
+      <div class="students-badge" style="margin-bottom:1rem;">✦ Nomad Students</div>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--navy);line-height:1.2;margin-bottom:0.75rem;">Estudia en España <em style="font-style:italic;color:var(--silver);">sin complicaciones</em></h2>
+      <p style="font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:1.25rem;">Desde elegir el centro ideal hasta tramitar tu visado de estudiante, te acompañamos en todo el proceso.</p>
+      <button class="btn-dark" onclick="show('students')">Descubrir Nomad Students →</button>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <div class="pill">🎓 Orientación académica</div>
+      <div class="pill">✈️ Visado de estudiante</div>
+      <div class="pill">📄 NIE y permisos</div>
+      <div class="pill">🏠 Alojamiento</div>
+      <div class="pill">💸 Becas y ayudas</div>
+      <div class="pill">💼 Trabajo legal</div>
+      <div class="pill">📲 Soporte continuo</div>
+    </div>
+  </section>
+
+  <section class="sec" style="background:var(--navy);">
+    <p class="sec-tag" style="color:var(--silver);">Quiénes somos</p>
+    <h2 class="sec-h" style="color:#fff;">Nuestra filosofía</h2>
+    <p class="sec-sub" style="color:rgba(255,255,255,0.45);">Detrás de cada expediente hay una historia personal. Eso lo tenemos siempre presente.</p>
+    <div class="filo-grid">
+      <div class="filo-c"><p class="filo-tag">Misión</p><h3 class="filo-h">Asesoramiento cercano y riguroso</h3><p class="filo-p">Ofrecemos soluciones personalizadas con máxima transparencia, acompañando a cada cliente desde el primer paso hasta la resolución definitiva.</p></div>
+      <div class="filo-c"><p class="filo-tag">Visión</p><h3 class="filo-h">Referente en extranjería en España</h3><p class="filo-p">Aspiramos a ser la consultora de extranjería de referencia para la comunidad hispanohablante, reconocida por resultados, ética y trato humano.</p></div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <div><h3>Primera consulta gratuita y sin compromiso</h3><p>Cuéntanos tu situación y te orientamos en menos de 24 horas.</p></div>
+    <button class="btn-dark" onclick="show('contacto')">Solicitar consulta →</button>
+  </div>
+</div>
+
+<!-- ===== SERVICIOS ===== -->
+<div id="servicios" class="view">
+  <section class="sec" style="background:var(--navy);">
+    <p class="sec-tag" style="color:var(--silver);">— Todo incluido</p>
+    <h2 class="sec-h" style="color:#fff;">Servicios de extranjería</h2>
+    <p class="sec-sub" style="color:rgba(255,255,255,0.45);">Gestionamos tu expediente de principio a fin.</p>
+  </section>
+  <section class="sec" style="background:#fff;">
+    <div>
+      <div class="acc-item">
+        <div class="acc-hdr" onclick="acc(this)"><div style="display:flex;align-items:center;gap:.9rem;"><span style="font-size:16px;">📋</span><span class="acc-name">Trámites de residencia</span></div><span class="acc-chev open">▼</span></div>
+        <div class="acc-body open"><p>El núcleo de nuestra actividad. Tramitamos todo tipo de autorizaciones de residencia y estancia en España.</p><div class="acc-tags"><span class="acc-tag">Arraigo social</span><span class="acc-tag">Arraigo laboral</span><span class="acc-tag">Arraigo familiar</span><span class="acc-tag">Residencia no lucrativa</span><span class="acc-tag">Permiso trabajo cuenta ajena</span><span class="acc-tag">Permiso trabajo cuenta propia</span><span class="acc-tag">Reagrupación familiar</span><span class="acc-tag">Renovación NIE / TIE</span></div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-hdr" onclick="acc(this)"><div style="display:flex;align-items:center;gap:.9rem;"><span style="font-size:16px;">🏛️</span><span class="acc-name">Nacionalidad española</span></div><span class="acc-chev">▼</span></div>
+        <div class="acc-body"><p>Proceso completo de obtención de la nacionalidad española por residencia. Te preparamos y acompañamos hasta la resolución.</p><div class="acc-tags"><span class="acc-tag">Solicitud por residencia</span><span class="acc-tag">Revisión de expedientes</span><span class="acc-tag">Recursos por denegación</span><span class="acc-tag">Preparación CCSE</span><span class="acc-tag">Preparación DELE</span></div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-hdr" onclick="acc(this)"><div style="display:flex;align-items:center;gap:.9rem;"><span style="font-size:16px;">💼</span><span class="acc-name">Asesoría laboral para extranjeros</span></div><span class="acc-chev">▼</span></div>
+        <div class="acc-body"><p>Módulo jurídico-laboral completo: desde contratos hasta expedientes de regulación. Gestión integral para trabajadores y empresas.</p><div class="acc-tags"><span class="acc-tag">Contratos de trabajo</span><span class="acc-tag">Altas en Seguridad Social</span><span class="acc-tag">Autónomos extranjeros</span><span class="acc-tag">Modificación de permisos</span><span class="acc-tag">Nóminas y liquidaciones</span><span class="acc-tag">Auditoría laboral</span><span class="acc-tag">Gestión ERTE / ERE</span><span class="acc-tag">Inspecciones laborales</span></div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-hdr" onclick="acc(this)"><div style="display:flex;align-items:center;gap:.9rem;"><span style="font-size:16px;">🏠</span><span class="acc-name">Servicios de integración en España</span></div><span class="acc-chev">▼</span></div>
+        <div class="acc-body"><p>Paquetes de integración completa para que tu llegada a España sea tranquila y sin fricciones burocráticas.</p><div class="acc-tags"><span class="acc-tag">Empadronamiento</span><span class="acc-tag">Apertura cuenta bancaria</span><span class="acc-tag">Búsqueda de vivienda</span><span class="acc-tag">Seguro médico</span></div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-hdr" onclick="acc(this)"><div style="display:flex;align-items:center;gap:.9rem;"><span style="font-size:16px;">📊</span><span class="acc-name">Asesoría fiscal básica</span></div><span class="acc-chev">▼</span></div>
+        <div class="acc-body"><p>Cumplimiento de obligaciones fiscales en España para nuevos residentes.</p><div class="acc-tags"><span class="acc-tag">Declaración de la renta</span><span class="acc-tag">Obligaciones fiscales extranjeros</span><span class="acc-tag">Certificados de residencia fiscal</span></div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-hdr" onclick="acc(this)"><div style="display:flex;align-items:center;gap:.9rem;"><span style="font-size:16px;">⚖️</span><span class="acc-name">Recursos y casos complejos</span></div><span class="acc-chev">▼</span></div>
+        <div class="acc-body"><p>Defensa jurídica ante resoluciones desfavorables y situaciones administrativas complejas, con colaboración de abogado cuando es necesario.</p><div class="acc-tags"><span class="acc-tag">Recursos administrativos</span><span class="acc-tag">Denegaciones</span><span class="acc-tag">Expulsiones / sanciones</span><span class="acc-tag">Asistencia con abogado</span></div></div>
+      </div>
+    </div>
+  </section>
+  <div class="cta-band">
+    <div><h3>¿No encuentras lo que buscas?</h3><p>Consúltanos directamente — analizamos tu caso sin compromiso.</p></div>
+    <button class="btn-dark" onclick="show('contacto')">Consulta gratuita →</button>
+  </div>
+</div>
+
+<!-- ===== NOMAD STUDENTS ===== -->
+<div id="students" class="view">
+  <section class="sec" style="background:var(--navy);">
+    <div class="students-badge" style="margin-bottom:1rem;">✦ Nomad Students</div>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:300;color:#fff;line-height:1.15;margin-bottom:0.75rem;">Estudia en España <em style="font-style:italic;color:var(--silver-light);">sin errores<br>ni complicaciones</em></h2>
+    <p style="font-size:14px;color:rgba(255,255,255,0.5);line-height:1.7;max-width:480px;">Desde elegir el centro ideal hasta tramitar tu visado y encontrar alojamiento — te acompañamos en cada etapa.</p>
+  </section>
+  <section class="sec" style="background:#fff;">
+    <p class="sec-tag">Qué ofrecemos</p>
+    <h2 class="sec-h">Servicios para estudiantes</h2>
+    <div class="students-grid">
+      <div class="stu-card"><span class="stu-ico">🧭</span><h3 class="stu-t">Orientación académica</h3><p class="stu-d">Recomendación de centros, comparativa real de precios y calidad, asesoramiento según tu perfil y presupuesto.</p></div>
+      <div class="stu-card"><span class="stu-ico">🏫</span><h3 class="stu-t">Gestión de matrícula</h3><p class="stu-d">Selección del centro adecuado, preparación de documentación y acompañamiento en el proceso de inscripción.</p></div>
+      <div class="stu-card"><span class="stu-ico">✈️</span><h3 class="stu-t">Visado de estudiante</h3><p class="stu-d">Revisión documental, solicitud, gestión de cita en embajada y seguimiento hasta la resolución.</p></div>
+      <div class="stu-card"><span class="stu-ico">📄</span><h3 class="stu-t">NIE y permisos</h3><p class="stu-d">Solicitud de NIE/TIE, renovaciones y modificación a permiso de trabajo.</p></div>
+      <div class="stu-card"><span class="stu-ico">💸</span><h3 class="stu-t">Becas y ayudas</h3><p class="stu-d">Identificación de becas disponibles, asesoramiento en requisitos y apoyo en la solicitud.</p></div>
+      <div class="stu-card"><span class="stu-ico">🏠</span><h3 class="stu-t">Alojamiento</h3><p class="stu-d">Recomendación de zonas, habitaciones y residencias, y consejos para evitar estafas.</p></div>
+      <div class="stu-card"><span class="stu-ico">💼</span><h3 class="stu-t">Asesoría laboral</h3><p class="stu-d">Trabaja legalmente mientras estudias: compatibilidad, contratos, alta en Seguridad Social.</p></div>
+      <div class="stu-card"><span class="stu-ico">📲</span><h3 class="stu-t">Soporte continuo</h3><p class="stu-d">Seguimiento personalizado, resolución de dudas por WhatsApp y asistencia en cada etapa.</p></div>
+    </div>
+  </section>
+  <div class="cta-band">
+    <div><h3>¿Quieres estudiar en España?</h3><p>Cuéntanos tu situación y te orientamos sin coste.</p></div>
+    <button class="btn-dark" onclick="show('contacto')">Empezar ahora →</button>
+  </div>
+</div>
+
+<!-- ===== NOSOTROS ===== -->
+<div id="nosotros" class="view">
+  <section class="sec" style="background:var(--navy);">
+    <p class="sec-tag" style="color:var(--silver);">El equipo</p>
+    <h2 class="sec-h" style="color:#fff;">Dos asesoras,<br>un mismo objetivo</h2>
+    <p class="sec-sub" style="color:rgba(255,255,255,0.45);">Fundamos Nomad Asesores para ofrecer lo que otros no dan: cercanía real y resultados concretos.</p>
+  </section>
+  <section class="sec" style="background:#fff;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+      <div style="background:var(--cream2);border:0.5px solid var(--border);padding:2rem;">
+        <div style="width:56px;height:56px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--silver-light);margin-bottom:1rem;">NA</div>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--navy);margin-bottom:2px;">Nombre Apellido</p>
+        <p style="font-size:11px;color:var(--silver);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.75rem;">Socia fundadora · Extranjería</p>
+        <p style="font-size:13px;color:var(--muted);line-height:1.65;">Especialista en trámites de residencia y regularización. Acompañando a extranjeros en su proceso migratorio en España.</p>
+      </div>
+      <div style="background:var(--cream2);border:0.5px solid var(--border);padding:2rem;">
+        <div style="width:56px;height:56px;border-radius:50%;background:var(--navy2);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--silver-light);margin-bottom:1rem;">NA</div>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--navy);margin-bottom:2px;">Nombre Apellido</p>
+        <p style="font-size:11px;color:var(--silver);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.75rem;">Socia fundadora · Asesoría Legal</p>
+        <p style="font-size:13px;color:var(--muted);line-height:1.65;">Experta en nacionalidad española, laboral y recursos administrativos. Comprometida con soluciones claras y eficaces.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== CONTACTO ===== -->
+<div id="contacto" class="view">
+  <section class="sec" style="background:var(--navy);">
+    <p class="sec-tag" style="color:var(--silver);">Sin compromiso</p>
+    <h2 class="sec-h" style="color:#fff;">Primera consulta gratuita</h2>
+    <p class="sec-sub" style="color:rgba(255,255,255,0.45);">Cuéntanos tu situación y respondemos en menos de 24 horas.</p>
+  </section>
+  <section class="sec" style="background:#fff;">
+    <div class="contact-grid">
+      <div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--navy);margin-bottom:1.25rem;font-weight:400;">Envíanos tu consulta</h3>
+        <div class="form-row">
+          <div class="form-g"><label>Nombre</label><input type="text" placeholder="Tu nombre"></div>
+          <div class="form-g"><label>Apellidos</label><input type="text" placeholder="Tus apellidos"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-g"><label>Email</label><input type="email" placeholder="tu@email.com"></div>
+          <div class="form-g"><label>Teléfono / WhatsApp</label><input type="tel" placeholder="+34 ..."></div>
+        </div>
+        <div class="form-g">
+          <label>Servicio de interés</label>
+          <select><option>Selecciona...</option><option>Trámites de residencia</option><option>Nacionalidad española</option><option>Asesoría laboral</option><option>Integración en España</option><option>Asesoría fiscal</option><option>Recursos y casos complejos</option><option>Nomad Students</option><option>Otro / No sé</option></select>
+        </div>
+        <div class="form-g"><label>Tu consulta</label><textarea placeholder="Cuéntanos brevemente tu situación..."></textarea></div>
+        <button class="btn-dark" style="width:100%;padding:12px;font-size:14px;">Enviar mensaje →</button>
+      </div>
+      <div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--navy);margin-bottom:1.25rem;font-weight:400;">Contacto directo</h3>
+        <div class="ci-item"><div class="ci-ico">📞</div><div><p class="ci-lbl">Teléfono</p><p class="ci-val">+34 XXX XXX XXX</p></div></div>
+        <div class="ci-item"><div class="ci-ico">✉️</div><div><p class="ci-lbl">Email</p><p class="ci-val">info@nomadasesores.com</p></div></div>
+        <div class="ci-item"><div class="ci-ico">🕐</div><div><p class="ci-lbl">Horario</p><p class="ci-val">Lunes – Viernes: 9:00–19:00</p></div></div>
+        <div class="ci-item"><div class="ci-ico">📍</div><div><p class="ci-lbl">Ubicación</p><p class="ci-val">España</p></div></div>
+        <div style="background:var(--cream2);border-left:2px solid var(--navy);padding:1.25rem 1.5rem;margin-top:1.5rem;">
+          <p style="font-size:13px;color:var(--muted);line-height:1.65;">También atendemos por <strong style="color:var(--navy)">WhatsApp</strong> y de forma <strong style="color:var(--navy)">presencial con cita previa</strong>. Respondemos en menos de 24 horas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="footer-brand">NOMAD ASESORES</div>
+  <span class="footer-copy">© 2026 · Todos los derechos reservados</span>
+  <div class="footer-links"><a>Aviso Legal</a><a>Privacidad</a><a>Cookies</a></div>
+</footer>
+
+<script>
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
+function acc(hdr){const b=hdr.nextElementSibling,c=hdr.querySelector('.acc-chev');b.classList.toggle('open');c.classList.toggle('open');}
+</script>
+</body>
+</html>
